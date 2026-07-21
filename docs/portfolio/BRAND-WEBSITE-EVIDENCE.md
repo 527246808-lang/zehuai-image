@@ -65,8 +65,8 @@
 - Repository: Catcherog/zehuai-image
 - Branch: portfolio/brand-website-ui-v2
 - Baseline SHA: 7c5e7d3e81346798cd6f5f1719cf90f30d077040
-- Result SHA: [待 push 后回填]
-- Preview URL: [待 Vercel 部署后回填]
+- Result SHA: 47d8df35a055e45ad2cc3091d101442ad9a85e31
+- Preview URL: https://github.com/Catcherog/zehuai-image/pull/new/portfolio/brand-website-ui-v2 (待 Vercel 自动部署生成 Preview URL)
 - Production URL: https://zehuai-image.vercel.app/
 - Build: PASS（vite build，2352 modules，4.70s）
 - Type Check: PASS（tsc -b --noEmit）
