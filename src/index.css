@@ -12,65 +12,128 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
   html {
     scroll-behavior: smooth;
+    background: #0a0a0a;
   }
 
   body {
-    background-color: #0a0a0a;
+    min-width: 320px;
+    margin: 0;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 12% 12%, rgba(196, 154, 60, 0.08), transparent 32rem),
+      #0a0a0a;
     color: #f5f5f5;
   }
 
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #d4ad5a;
+    outline-offset: 3px;
+  }
+
   ::selection {
-    background-color: rgba(196, 154, 60, 0.3);
+    background-color: rgba(196, 154, 60, 0.34);
     color: #faf3e0;
   }
 }
 
 @layer components {
   .section-padding {
-    @apply py-20 md:py-28 lg:py-36 px-4 sm:px-6 lg:px-8;
+    @apply px-4 py-20 sm:px-6 md:py-28 lg:px-8 lg:py-32;
   }
 
   .section-title {
-    @apply font-serif text-display-sm md:text-display text-ink-50 tracking-tight;
+    @apply font-serif text-[clamp(2.5rem,5vw,4.8rem)] leading-[1.08] tracking-[-0.035em] text-ink-50;
+  }
+
+  .section-kicker {
+    @apply text-xs font-medium uppercase tracking-[0.28em] text-gold-300;
   }
 
   .section-subtitle {
-    @apply font-sans text-body-lg text-gold-400 mt-4;
+    @apply mt-4 font-sans text-lg text-gold-400;
   }
 
   .section-desc {
-    @apply font-sans text-body text-ink-300 mt-4 max-w-2xl;
+    @apply mt-5 max-w-2xl font-sans text-base leading-8 text-ink-400;
   }
 
   .gold-line {
-    @apply w-16 h-px bg-gradient-to-r from-gold-500 to-gold-300;
+    @apply h-px w-16 bg-gradient-to-r from-gold-500 to-gold-300;
   }
 
   .card-dark {
-    @apply bg-ink-800/60 border border-ink-700/50 rounded-lg backdrop-blur-sm;
+    @apply rounded-2xl border border-white/10 bg-white/[0.045] backdrop-blur-sm transition duration-300;
+    box-shadow: 0 22px 70px rgba(0, 0, 0, 0.16);
+  }
+
+  .card-dark:hover {
+    @apply -translate-y-1 border-gold-400/20 bg-white/[0.065];
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center px-8 py-3 bg-gold-500 text-ink-950 font-sans font-medium text-body rounded-sm
-    hover:bg-gold-400 transition-all duration-300 tracking-wide;
+    @apply inline-flex items-center justify-center bg-gold-400 px-7 py-3.5 font-sans text-sm font-semibold tracking-wide text-ink-950 transition duration-300 hover:-translate-y-0.5 hover:bg-gold-300;
+    box-shadow: 0 14px 38px rgba(196, 154, 60, 0.2);
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center px-8 py-3 border border-gold-500/50 text-gold-400 font-sans font-medium text-body rounded-sm
-    hover:bg-gold-500/10 hover:border-gold-400 transition-all duration-300 tracking-wide;
+    @apply inline-flex items-center justify-center border border-white/20 bg-black/10 px-7 py-3.5 font-sans text-sm font-medium tracking-wide text-ink-100 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-gold-300/50 hover:bg-gold-400/10 hover:text-gold-200;
   }
 
   .text-gradient-gold {
-    @apply bg-gradient-to-r from-gold-300 via-gold-500 to-gold-300 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-gold-200 via-gold-400 to-gold-200 bg-clip-text text-transparent;
+  }
+
+  .film-grain {
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitchTiles'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.55'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 150px 150px;
+    mix-blend-mode: soft-light;
   }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .scrollbar-hide {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

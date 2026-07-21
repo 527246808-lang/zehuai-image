@@ -1,43 +1,34 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { ArrowRight, ChevronDown, MessageCircle, Sparkles } from "lucide-react";
 import { heroImages } from "@/lib/assets";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i: number) => ({
+  hidden: { opacity: 0, y: 28 },
+  visible: (index: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.2, duration: 0.8, ease: "easeOut" as const },
+    transition: { delay: index * 0.14, duration: 0.7, ease: "easeOut" as const },
   }),
 };
 
-export default function HeroSection() {
-  const scrollToBrand = () => {
-    document.getElementById("brand")?.scrollIntoView({ behavior: "smooth" });
-  };
+const proofPoints = ["东方审美", "电影叙事", "一对一定制"];
 
+export default function HeroSection() {
   const [imgLoaded, setImgLoaded] = useState(false);
   const [imgError, setImgError] = useState(false);
+
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center overflow-hidden"
+      className="relative flex min-h-[760px] items-center overflow-hidden pt-20 md:min-h-screen"
     >
-      {/* Grain overlay */}
-      <div
-        className="pointer-events-none absolute inset-0 z-10 opacity-[0.04]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
-          backgroundRepeat: "repeat",
-          backgroundSize: "128px 128px",
-        }}
-      />
+      <div className="absolute inset-0 bg-gradient-to-br from-ink-950 via-ink-900 to-[#2b2016]" />
 
-      {/* Background gradient (fallback when hero image fails to load) */}
-      <div className="absolute inset-0 bg-gradient-to-b from-ink-950 via-ink-950/95 to-ink-900" />
-
-      {/* Hero main visual image - desktop uses heroImages.desktop, mobile uses heroImages.mobile */}
       {!imgError && (
         <picture>
           <source media="(min-width: 768px)" srcSet={heroImages.desktop.url} />
@@ -47,75 +38,107 @@ export default function HeroSection() {
             loading="eager"
             onLoad={() => setImgLoaded(true)}
             onError={() => setImgError(true)}
-            className={`absolute inset-0 z-[1] h-full w-full object-cover transition-opacity duration-700 ${
-              imgLoaded ? "opacity-100" : "opacity-0"
+            className={`absolute inset-0 h-full w-full object-cover object-center transition duration-1000 ${
+              imgLoaded ? "scale-100 opacity-100" : "scale-105 opacity-0"
             }`}
           />
         </picture>
       )}
 
-      {/* Semi-transparent overlay for text readability */}
-      <div className="absolute inset-0 z-[2] bg-ink-950/60" />
+      <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/84 to-ink-950/20" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-black/25" />
+      <div className="film-grain absolute inset-0 opacity-[0.06]" />
 
-      {/* Left gold line */}
-      <div className="absolute left-6 md:left-12 top-1/4 bottom-1/4 w-px bg-gradient-to-b from-transparent via-gold-500/40 to-transparent z-20" />
+      <div className="pointer-events-none absolute -left-24 top-1/3 h-64 w-64 rounded-full bg-gold-400/10 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-12 right-8 h-44 w-44 rounded-full border border-gold-300/20 md:right-20" />
 
-      {/* Floating decorative circle */}
-      <motion.div
-        className="absolute right-12 md:right-24 top-1/3 w-24 h-24 rounded-full border border-gold-500/20 z-20"
-        animate={{ y: [0, -10, 0] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-      />
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl text-center md:text-left">
+          <motion.div
+            custom={0}
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            className="mb-7 inline-flex items-center gap-2 rounded-full border border-gold-300/25 bg-black/20 px-4 py-2 text-xs tracking-[0.18em] text-gold-200 backdrop-blur-md"
+          >
+            <Sparkles size={14} />
+            杭州新中式电影感写真工作室
+          </motion.div>
 
-      {/* Main content */}
-      <div className="relative z-30 container mx-auto px-4 lg:px-8 text-center">
-        <motion.p
-          custom={0}
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          className="text-gold-400 tracking-[0.25em] text-body-sm uppercase mb-6"
-        >
-          杭州新中式电影感写真工作室
-        </motion.p>
+          <motion.h1
+            custom={1}
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            className="font-serif text-[clamp(3rem,8vw,6.8rem)] leading-[1.02] tracking-[-0.04em] text-ink-50"
+          >
+            光影里有情绪
+            <span className="mt-2 block text-gradient-gold">画面里有故事</span>
+          </motion.h1>
 
-        <motion.h1
-          custom={1}
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          className="font-serif text-display-sm md:text-display-lg text-ink-50 leading-tight"
-        >
-          光影里有情绪
-          <br />
-          画面里有故事
-        </motion.h1>
+          <motion.p
+            custom={2}
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            className="mx-auto mt-7 max-w-2xl text-base leading-8 text-ink-200 md:mx-0 md:text-lg"
+          >
+            不套模板，不制造僵硬姿势。根据你的气质与故事，完成从风格策划、拍摄引导到后期交付的一对一定制。
+          </motion.p>
 
-        <motion.p
-          custom={2}
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          className="text-ink-300 text-body-lg mt-6"
-        >
-          定制属于您的电影感写真
-        </motion.p>
+          <motion.div
+            custom={3}
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            className="mt-8 flex flex-wrap justify-center gap-2 md:justify-start"
+          >
+            {proofPoints.map((point) => (
+              <span
+                key={point}
+                className="rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-sm text-ink-200 backdrop-blur"
+              >
+                {point}
+              </span>
+            ))}
+          </motion.div>
 
-        <motion.div
-          custom={3}
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          className="flex items-center justify-center gap-4 mt-10"
-        >
-          <a href="#contact" className="btn-primary">
-            立即预约
-          </a>
-          <button onClick={scrollToBrand} className="btn-outline">
-            了解更多
-          </button>
-        </motion.div>
+          <motion.div
+            custom={4}
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center md:justify-start"
+          >
+            <button
+              type="button"
+              onClick={() => scrollTo("contact")}
+              className="btn-primary group gap-2 rounded-full"
+            >
+              预约拍摄
+              <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollTo("styles")}
+              className="btn-outline gap-2 rounded-full"
+            >
+              <MessageCircle size={17} />
+              浏览真实作品
+            </button>
+          </motion.div>
+        </div>
       </div>
+
+      <button
+        type="button"
+        onClick={() => scrollTo("brand")}
+        className="absolute bottom-7 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1 text-[10px] uppercase tracking-[0.24em] text-ink-400 transition hover:text-gold-300"
+        aria-label="继续浏览"
+      >
+        Scroll
+        <ChevronDown size={18} className="animate-bounce" />
+      </button>
     </section>
   );
 }
